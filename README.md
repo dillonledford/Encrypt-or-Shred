@@ -1,2 +1,2 @@
-# Encrypt or Shred
+# CipherDrop
 A simple drag-and-drop encryption, decryption, and data destruction app with bulk file handling.
