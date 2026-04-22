@@ -1,129 +1,47 @@
 # CipherDrop
 
-A simple drag-and-drop encryption, decryption, and best-effort secure deletion app with bulk file handling.
+![Python](https://img.shields.io/badge/python-3.10%2B-blue)
+![License](https://img.shields.io/badge/license-MIT-green)
+![Platform](https://img.shields.io/badge/platform-Windows-lightgrey)
 
-## Features
+A lightweight drag-and-drop tool for file encryption, decryption, and best-effort secure deletion.
 
-* Drag-and-drop files or folders onto the executable
-* AES-GCM authenticated encryption
-* Scrypt-based key derivation
-* File decryption with password verification
-* Bulk processing of multiple files
-* Best-effort secure deletion
-* Crypto-shred mode (encrypt with random key, destroy key, delete both plaintext and ciphertext)
-* Atomic output writes using temporary files
-* Simple desktop GUI built with Tkinter
+Built for simple, local, offline use with modern cryptographic primitives.
 
 ---
 
-## Why CipherDrop?
+## ✨ Features
 
-CipherDrop is designed for people who want a lightweight local tool for protecting files without command-line complexity.
-
-It focuses on:
-
-* Simplicity
-* Offline use
-* Batch file handling
-* Practical privacy
-* Transparent behavior
-
----
-
-## How It Works
-
-## Encrypt
-
-* Select **Encrypt**
-* Enter and confirm a password
-* Files are encrypted and saved with the `.enc` extension
-* Original files are removed using best-effort deletion
-
-## Decrypt
-
-* Select **Decrypt**
-* Enter your password
-* Files are restored to their original names
-* Encrypted files are removed using best-effort deletion
-
-## Erase (Crypto-Shred)
-
-* Each file is encrypted using a random one-time key
-* The key is never stored
-* The original file is deleted
-* The temporary ciphertext is also deleted
-
-If remnants remain on storage media, they should be unrecoverable ciphertext.
+- Drag-and-drop files or folders onto the executable (Windows)
+- AES-256-GCM authenticated encryption
+- Memory-hard key derivation using scrypt
+- Per-file random salt and nonce
+- Bulk processing of files and directories
+- Crypto-shred mode (encrypt → destroy key → delete all data)
+- Best-effort secure deletion
+- Atomic file writes (prevents corruption)
+- Simple GUI (Tkinter)
 
 ---
 
-## Security Notes
+## 🎯 Why CipherDrop?
 
-CipherDrop uses modern authenticated encryption:
+CipherDrop is designed for users who want:
 
-* AES-GCM for confidentiality + integrity
-* Scrypt for password-based key derivation
-* Random salts and nonces per file
+- A simple, local encryption tool
+- No cloud dependency
+- Batch file handling
+- Transparent and predictable behavior
 
-### Important Limitation
-
-Best-effort deletion cannot guarantee physical erasure on all devices.
-
-Modern SSDs, wear leveling, journaling filesystems, snapshots, backups, cloud sync, and system caches may preserve traces beyond the control of normal software.
-
-For highest assurance:
-
-* Use full-disk encryption
-* Keep backups under your control
-* Securely erase entire drives when retiring hardware
+It prioritizes **practical privacy** without unnecessary complexity.
 
 ---
 
-## File Format
+## 🚀 Usage
 
-Encrypted files use a custom container format including:
+### Windows (Drag & Drop)
 
-* Header
-* Versioning
-* Salt
-* Nonce
-* Original filename metadata
-* Ciphertext
-* Authentication tag
-
----
-
-## Requirements
-
-* Python 3.10+
-* `cryptography`
-
-Install dependency:
+1. Build the executable:
 
 ```bash
-pip install cryptography
-```
-
----
-
-## Running from Source
-
-```bash
-python cipherdrop.py <file_or_folder>
-```
-
-Or drag and drop files/folders onto the executable.
-
----
-
-## Warning
-
-If you forget your password, encrypted files cannot be recovered.
-
-Use carefully and test with non-critical files first.
-
----
-
-## License
-
-MIT License
+pyinstaller --onefile --noconsole cipherdrop.py
